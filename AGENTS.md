@@ -88,7 +88,7 @@ New working rules from the project owner are always added to `AGENTS.md` in ever
 New GitHub issues are always written in English, even when communication with the project owner is in German. Existing issues are left unchanged.
 
 ### Language on GitHub (27 November 2026)
-Everything committed to this repository is in English: code, identifiers and variable names, code comments, commit messages, PR titles and descriptions, issues, templates and all docs (README, AGENTS, ARCHITECTURE, STATUS, CHANGELOG, NOTICE, SECURITY, and others). This applies even when the owner speaks German. Chat with the owner stays German. Existing German docs and code are not translated or renamed ad hoc; that is coordinated separately per repo.
+Everything committed to this repository is in English: code, identifiers and variable names, code comments, commit messages, PR titles and descriptions, issues, templates and all docs (README, AGENTS, ARCHITECTURE, STATUS, CHANGELOG, NOTICE, SECURITY, and others). This applies even when the owner speaks German. Chat with the owner stays German. User-facing UI strings may stay German or otherwise localized. German UI copy uses Swiss spelling (ss, not ß). Source code, identifiers, comments and other committed text follow the Language on GitHub rule. Existing German docs and code are not translated or renamed ad hoc; that is coordinated separately per repo.
 
 ### Sicherheitsprüfung nach jeder Codeänderung
 Nach jeder Code-Erstellung oder -Änderung, **bevor weitergebaut wird**, kurz prüfen und im PR (Abschnitt «Sicherheit») bzw. in der `SECURITY`-Notiz des Repos festhalten:
