@@ -1,24 +1,22 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { createMatch } from '@padel/core';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { App } from './App';
+import * as readQrActual from './live/readQr' with { rstest: 'importActual' };
 
 const TOKEN = 'abcdefghijklmnopqrstuv';
 const TICKET = 'zzzzzzzzzzzzzzzzzzzzzz';
 const MATCH = '11111111-1111-4111-8111-111111111111';
 const API = 'https://padel-counter.example.workers.dev';
 
-const scan = vi.hoisted(() => ({ text: null as string | null }));
+const scan = rs.hoisted(() => ({ text: null as string | null }));
 
-vi.mock('./live/readQr', async () => {
-  const actual = await vi.importActual<typeof import('./live/readQr')>('./live/readQr');
-  return {
-    ...actual,
-    readQrVideo: () => Promise.resolve(scan.text),
-  };
-});
+rs.mock('./live/readQr', () => ({
+  ...readQrActual,
+  readQrVideo: () => Promise.resolve(scan.text),
+}));
 
 class FakeSocket {
   static readonly CONNECTING = 0;
@@ -73,7 +71,7 @@ class FakeSocket {
 
 describe('scan to the match score', () => {
   let root: Root | null = null;
-  const stops: ReturnType<typeof vi.fn>[] = [];
+  const stops: ReturnType<typeof rs.fn>[] = [];
 
   afterEach(async () => {
     scan.text = null;
@@ -101,13 +99,13 @@ describe('scan to the match score', () => {
     window.cancelAnimationFrame = (id) => {
       window.clearTimeout(id);
     };
-    const streamStops = [vi.fn(), vi.fn()];
+    const streamStops = [rs.fn(), rs.fn()];
     stops.push(...streamStops);
     const tracks = streamStops.map((stop) => ({ stop, kind: 'video' as const, getCapabilities: () => ({}) }));
     const stream = new MediaStream();
     Object.defineProperty(stream, 'getTracks', { value: () => tracks });
     Object.defineProperty(stream, 'getVideoTracks', { value: () => tracks });
-    const getUserMedia = vi.fn(async () => stream);
+    const getUserMedia = rs.fn(async () => stream);
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });
     HTMLVideoElement.prototype.play = () => Promise.resolve();
 
@@ -159,7 +157,7 @@ describe('scan to the match score', () => {
 
   it('keeps the code field usable when the camera is denied and does not ask again', async () => {
     (globalThis as { __PADEL_TEST_API__?: string }).__PADEL_TEST_API__ = API;
-    const getUserMedia = vi.fn(async () => {
+    const getUserMedia = rs.fn(async () => {
       throw new DOMException('denied', 'NotAllowedError');
     });
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } });

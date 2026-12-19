@@ -1,9 +1,9 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { act } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 
-vi.mock('./app.css', () => ({}));
-vi.mock('./registerServiceWorker', () => ({ registerServiceWorker: () => undefined }));
+rs.mock('./app.css', () => ({}));
+rs.mock('./registerServiceWorker', () => ({ registerServiceWorker: () => undefined }));
 
 const TOKEN = 'abcdefghijklmnopqrstuv';
 
@@ -18,10 +18,18 @@ function mountRoot(): void {
 
 async function bootIndex(): Promise<void> {
   mountRoot();
-  vi.resetModules();
+  rs.resetModules();
   await act(async () => {
     const page = await import('./index');
     unmountPage = page.unmountPage;
+  });
+  // resetModules makes the index render and join effect land after the import promise.
+  await act(async () => {
+    const started = Date.now();
+    while (!document.querySelector('.app') && Date.now() - started < 1_000) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    await new Promise((resolve) => setTimeout(resolve, 20));
   });
 }
 
@@ -32,8 +40,8 @@ describe('index boot join', () => {
     });
     unmountPage = null;
     document.body.replaceChildren();
-    vi.resetModules();
-    vi.unstubAllGlobals();
+    rs.resetModules();
+    rs.unstubAllGlobals();
     window.history.replaceState(null, '', '/');
   });
 
@@ -69,7 +77,7 @@ describe('index boot join', () => {
 
   it('strips a valid token when sessionStorage throws and still starts the join', async () => {
     window.history.replaceState(null, '', `/PadelCounterV2/#/join?t=${TOKEN}`);
-    vi.stubGlobal('sessionStorage', {
+    rs.stubGlobal('sessionStorage', {
       get length() {
         throw new Error('blocked');
       },

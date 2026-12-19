@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { appendEvent, createLog, describeEvent, formatEventTime, formatMatchStamp, replay, undoLog } from './log';
 import type { MatchEvent } from './types';
 

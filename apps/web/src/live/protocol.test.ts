@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { ROOM_MESSAGES, createMatch, type MatchEvent, type MatchLog } from '@padel/core';
 import { JOIN_KEY, copyPlainCode, eventsAfterShare, interpretMessage, isTerminalCode, isTerminalMessage, joinCodeLink, joinLink, matchCodeShareText, onlineRetryAllowed, parseJoinCodeHash, parseJoinHash, readJoinToken, reconnectDelayMs, sendMatchCode, shouldResumeSocket, socketUrl, tokenFromJoinQr, unackedAfterSnapshot } from './protocol';
 

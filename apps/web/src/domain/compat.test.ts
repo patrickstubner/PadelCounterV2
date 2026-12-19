@@ -1,7 +1,7 @@
 // Kompatibilitäts-Fixtures (ADR-003, Testplan T-01/T-02).
 // Die Dateien in packages/core/fixtures/compat/ werden nie geändert, nur ergänzt.
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { ARCHIVE_KEY, loadArchive, parseArchive, saveArchive } from './archive';
 import { createLog, replay, type MatchLog } from './log';
 import { STORAGE_KEY, loadLog, parsePersisted, saveLog, serializeLog, type MatchStorage } from './persistence';
@@ -85,8 +85,8 @@ describe('T-02: Daten nie stillschweigend überschreiben (ADR-001)', () => {
     expect(parseArchive(json('archive-v1-ein-eintrag-kaputt.json'))).toEqual([]);
   });
 
-  // Die folgenden Tests beschreiben das Soll nach ADR-001 (PC-8). Heute schlagen sie fehl,
-  // deshalb it.fails. Wird PC-8 umgesetzt, meldet Vitest sie als «unerwartet grün»: dann `.fails` entfernen.
+  // The following tests describe the ADR-001 target (PC-8). They fail today,
+  // so they use it.fails. After PC-8 lands, Rstest reports them as unexpected passes; then remove `.fails`.
   it.fails('SOLL: nach dem Start mit einem Log einer neueren Version sind die Rohdaten noch vorhanden', () => {
     const original = raw('log-v3-zukunft-unbekannt.json');
     const s = memory({ [STORAGE_KEY]: original });

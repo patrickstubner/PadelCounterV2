@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createMatch, matchReducer } from './reducer';
 import { MAX_PENDING_EVENTS, capturedInstant, clampClockOffset, decideScore, parseScoreClaim, planMerge, scoreBoard, scoreClaimFor, type CausalEvent } from './scoreSync';
 import type { MatchEvent, MatchState, TeamId } from './types';

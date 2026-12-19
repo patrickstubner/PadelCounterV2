@@ -3,7 +3,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { LIVE_PROTOCOL } from '@padel/core';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from '@rstest/core';
 // @ts-expect-error Node-Skript ohne Typen
 import { checkBaseUrl, LIVE_PROTOCOL as SCRIPT_PROTOCOL, smoke } from '../scripts/smoke.mjs';
 

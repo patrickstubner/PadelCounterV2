@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { actionForEvent, canPerform, type Credential } from './access';
 
 const player: Credential = { role: 'player', host: false };

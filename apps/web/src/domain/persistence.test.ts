@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createLog, replay, undoLog } from './log';
 import { createMatch } from './reducer';
 import {

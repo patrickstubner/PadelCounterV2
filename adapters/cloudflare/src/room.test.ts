@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createMatch, matchReducer, matchResult, MAX_PLAYERS, MAX_PLAYER_ACTOR, replayScore, ROOM_CLOSE_MS, ROOM_MESSAGES, scoreBoard, scoreClaimFor, type MatchEvent, type MatchState, type ScoreClaim, type TeamId } from '@padel/core';
 import { admit, applyLiveEvent, applyPlay, chooseActor, createRoom, currentSharedInvite, eventDelta, helloPayload, invitesForCarry, issueInvite, serverLastChange, type InviteRow, type RoomRecord } from './room';
 

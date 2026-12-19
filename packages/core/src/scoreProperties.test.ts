@@ -1,6 +1,6 @@
 // Property-Tests für Zählen und Replay (Testplan T-04).
 import fc from 'fast-check';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { parseStoredEvent } from './parse';
 import { createMatch, matchReducer, replayScore } from './reducer';
 import { isPlausibleSetScore } from './rules';

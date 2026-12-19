@@ -1,3 +1,14 @@
+# STATUS.md – Status 19.12.2026, branch `cursor/migrate-rstest-core-8a83`, based on main 2174cc3
+
+## Addendum 19.12.2026: migrate unit tests to Rstest
+Branch `cursor/migrate-rstest-core-8a83` (based on main `2174cc39114e1a937cef9168cf81cef57422c9b6`). Draft PR only; do not merge until the review gate and the project owner agree.
+- `packages/core` and `apps/web` unit tests now run on `@rstest/core` 0.12.6 (published 2026-11-03). Vitest 5.1.1 was removed from those packages. `happy-dom` stays at 21.0.4; `pnpm.peerDependencyRules.allowedVersions` allows that major because `@rstest/core` 0.12.6 declares `happy-dom@^20.8.3`.
+- `adapters/cloudflare` non-worker unit tests also moved to Rstest. Worker tests stay on Vitest 5.1.1 and `@cloudflare/vitest-plugin` 1.8.5 because those tests import `cloudflare:test` / `cloudflare:workers` and run inside `workerd`. Direct Miniflare/`dispatchFetch` would run the test files in Node and drop Durable Object helpers such as `runInDurableObject`. There is no Rstest equivalent of the Cloudflare Vitest plugin.
+- `vite` remains in `pnpm-lock.yaml` only through that worker-test stack. It is pinned to 8.3.7 (published 2026-11-09) because 8.3.5 is in GHSA-p4f5-76q4-ffq7 (`vite < 8.3.7`).
+- Pre-existing `pnpm audit` findings were patched with overrides that are all older than 4 days: `cross-spawn` 7.1.2, `minimatch` 11.0.13, `glob` 14.0.9, `ws` 8.23.2, `terser` 5.51.4, `semver@6` 6.3.2. `minimumReleaseAge: 5760` is unchanged. No `minimumReleaseAgeExclude`.
+- Local checks: lint, typecheck, Rstest (core 95, web 395, adapters 91), Vitest worker tests 79, Playwright 18, build/`verify-build`/wrangler dry-run, `pnpm audit --audit-level=moderate` (0 findings), `check-migrations.mjs`. Details: SECURITY.md, section "Security review 19.12.2026 (Rstest migration)".
+- Tools: `rg`, `npm view <pkg> time --json`, `pnpm`, Rstest, Vitest, Playwright, Rsbuild, Wrangler. Graphify did not index this repository in this environment.
+
 # STATUS.md – Status 27.11.2026, branch `chore/remove-picomatch-exception`, based on main 124e5a2
 
 ## Addendum 27.11.2026: picomatch audit exception removed

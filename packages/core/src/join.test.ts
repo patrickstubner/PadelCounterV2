@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { JOIN_TOKEN_TTL_MS, MAX_PLAYERS, decideJoin } from './join';
 import { ROOM_MESSAGES } from './messages';
 

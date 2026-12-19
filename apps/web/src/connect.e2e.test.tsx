@@ -1,18 +1,16 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { ROOM_MESSAGES, assignMatchId, createMatch, parseMatchLog } from '@padel/core';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { App } from './App';
+import * as chromeActual from './chrome' with { rstest: 'importActual' };
 import { syncCourtChrome } from './chrome';
 
-vi.mock('./chrome', async () => {
-  const actual = await vi.importActual<typeof import('./chrome')>('./chrome');
-  return {
-    ...actual,
-    syncCourtChrome: vi.fn(actual.syncCourtChrome),
-  };
-});
+rs.mock('./chrome', () => ({
+  ...chromeActual,
+  syncCourtChrome: rs.fn(chromeActual.syncCourtChrome),
+}));
 import { ARCHIVE_KEY, saveArchive, type ArchivedMatch } from './domain/archive';
 import { appendEvent, createLog, replay } from './domain/log';
 import { JOIN_KEY } from './live/protocol';
@@ -204,7 +202,7 @@ describe('connect overlay and scanned join', () => {
     joinGate = null;
     mirrorCreate = false;
     createdMatchId = MATCH;
-    vi.mocked(syncCourtChrome).mockClear();
+    rs.mocked(syncCourtChrome).mockClear();
     localStorage.clear();
     sessionStorage.clear();
     window.history.replaceState(null, '', '/');
@@ -1208,7 +1206,7 @@ describe('connect overlay and scanned join', () => {
     await press('connect-open');
     await press('show-qr');
     await waitFor(() => document.querySelector('.app.is-online') !== null);
-    expect(vi.mocked(syncCourtChrome)).toHaveBeenCalledWith('online', document);
+    expect(rs.mocked(syncCourtChrome)).toHaveBeenCalledWith('online', document);
     blockJoin = true;
     await act(async () => {
       sockets.at(-1)?.close();
@@ -1216,7 +1214,7 @@ describe('connect overlay and scanned join', () => {
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 1_700));
     });
-    expect(vi.mocked(syncCourtChrome)).toHaveBeenCalledWith('offline', document);
+    expect(rs.mocked(syncCourtChrome)).toHaveBeenCalledWith('offline', document);
     expect(document.documentElement.classList.contains('is-offline')).toBe(true);
     expect(document.documentElement.classList.contains('is-online')).toBe(false);
   }, 8_000);

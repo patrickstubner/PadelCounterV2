@@ -1,7 +1,7 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from '@rstest/core';
 import { App } from './App';
 import { FANFARE_FILE, FANFARE_KEY } from './domain/fanfare';
 

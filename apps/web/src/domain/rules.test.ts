@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createMatch, matchReducer } from './reducer';
 import {
   FIP_SERVE_SOURCE,

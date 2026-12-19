@@ -1,9 +1,9 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { readQrImage } from './readQr';
 
-const clock = vi.hoisted(() => ({ now: 1_000, attempts: 0 }));
+const clock = rs.hoisted(() => ({ now: 1_000, attempts: 0 }));
 
-vi.mock('qr/decode.js', () => ({
+rs.mock('qr/decode.js', () => ({
   default: () => {
     clock.attempts += 1;
     clock.now += 400;
@@ -26,12 +26,12 @@ describe('one time budget per frame', () => {
   afterEach(() => {
     clock.now = 1_000;
     clock.attempts = 0;
-    vi.restoreAllMocks();
+    rs.restoreAllMocks();
     delete (globalThis as { BarcodeDetector?: unknown }).BarcodeDetector;
   });
 
   it('skips the remaining preparations once the frame budget is spent', async () => {
-    vi.spyOn(Date, 'now').mockImplementation(() => clock.now);
+    rs.spyOn(Date, 'now').mockImplementation(() => clock.now);
     const frame = blankFrame();
     frame.data.fill(255);
     expect(await readQrImage(frame)).toBeNull();

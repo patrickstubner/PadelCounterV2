@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { planNewMatch } from './policy';
 import { createMatch } from './reducer';
 import { celebrationWinner, matchResult } from './rules';

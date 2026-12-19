@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createMatch, matchReducer } from '../domain/reducer';
 import { matchWinner } from '../domain/rules';
 import type { MatchEvent, MatchState, TeamId } from '../domain/types';

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { App } from '../App';
 import { CourtHeader, phonesConnectedLabel, type CourtAction } from './CourtHeader';
 
@@ -17,7 +17,7 @@ const actions: readonly CourtAction[] = [
 
 describe('court header', () => {
   afterEach(() => {
-    vi.unstubAllGlobals();
+    rs.unstubAllGlobals();
   });
 
   it('puts the set name in the header and keeps the menu closed', () => {
@@ -128,7 +128,7 @@ describe('court header', () => {
   });
 
   it('puts Connect immediately left of the menu in landscape, and the phone button when connected', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
+    rs.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(orientation: landscape)',
       addEventListener() {},
       removeEventListener() {},

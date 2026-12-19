@@ -1,14 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 
 describe('decode lock', () => {
   afterEach(() => {
-    vi.useRealTimers();
+    rs.useRealTimers();
     delete (globalThis as { BarcodeDetector?: unknown }).BarcodeDetector;
-    vi.resetModules();
+    rs.resetModules();
   });
 
   it('settles and unlocks when detection never returns', async () => {
-    vi.useFakeTimers();
+    rs.useFakeTimers();
     (globalThis as { BarcodeDetector?: new () => { detect: () => Promise<never> } }).BarcodeDetector = class {
       detect(): Promise<never> {
         return new Promise(() => undefined);
@@ -17,7 +17,7 @@ describe('decode lock', () => {
     const { DECODE_WAIT_MS, readQrVideo } = await import('./readQr');
     const video = { readyState: 2, videoWidth: 320, videoHeight: 240 } as HTMLVideoElement;
     const first = readQrVideo(video);
-    await vi.advanceTimersByTimeAsync(DECODE_WAIT_MS);
+    await rs.advanceTimersByTimeAsync(DECODE_WAIT_MS);
     expect(await first).toBeNull();
 
     const second = readQrVideo(video);
@@ -27,7 +27,7 @@ describe('decode lock', () => {
     });
     await Promise.resolve();
     expect(settled).toBe(false);
-    await vi.advanceTimersByTimeAsync(DECODE_WAIT_MS);
+    await rs.advanceTimersByTimeAsync(DECODE_WAIT_MS);
     expect(await second).toBeNull();
   });
 });

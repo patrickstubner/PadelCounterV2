@@ -1,5 +1,5 @@
 import { CODE_ALARM_GLOBAL, HISTORY_RETAIN_MS, JOINS_PER_DEVICE, JOINS_PER_NETWORK, JOIN_WINDOW_MS, joinWindow, quotaDay } from '@padel/core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { d1MatchIndex, shouldTouchActivity, type CredentialRow, type D1Like, type D1Statement } from './match-index';
 import { TEST_QUOTA_HMAC_KEY, quotaMac, sha256Hex } from './tokens';
 

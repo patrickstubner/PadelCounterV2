@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from '@rstest/core';
 import { App } from '../App';
 import { ARCHIVE_KEY, listMatches, saveArchive } from '../domain/archive';
 import { appendEvent, createLog, formatMatchStamp } from '../domain/log';

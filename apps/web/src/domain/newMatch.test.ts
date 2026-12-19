@@ -1,5 +1,5 @@
 import { RECONNECT_WINDOW_MS, planNewMatch } from '@padel/core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { replay, appendEvent, createLog } from './log';
 import { carryLabels, carryOffer, commitNewMatch, customTeamNames, hasCarry, newMatchCopy } from './newMatch';
 

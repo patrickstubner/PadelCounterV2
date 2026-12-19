@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { ROOM_MESSAGES, createMatch, joinWindow, quotaDay } from '@padel/core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { CLIENT_IP_HEADER, clientIpHeaders } from './match-index';
 import { handleFetch, type RoomNamespace, type ServerEnv } from './server';
 import { TEST_QUOTA_HMAC_KEY, quotaMac, sha256Hex } from './tokens';

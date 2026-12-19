@@ -1,8 +1,8 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { createMatch, matchReducer, type MatchEvent, type MatchState } from '@padel/core';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from '@rstest/core';
 import { App } from './App';
 import { JOIN_KEY } from './live/protocol';
 

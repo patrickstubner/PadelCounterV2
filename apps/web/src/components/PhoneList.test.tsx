@@ -1,7 +1,7 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from '@rstest/core';
 import { PhoneList } from './PhoneList';
 import type { PublicPhone } from '@padel/core';
 

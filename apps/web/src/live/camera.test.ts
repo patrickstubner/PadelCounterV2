@@ -1,11 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, rs } from '@rstest/core';
 import { SCAN_VIDEO_CONSTRAINTS, openScanCamera, preferContinuousFocus, scheduleScanFrame } from './camera';
 
 describe('scan camera', () => {
   it('asks for a large rear frame and falls back when that size is refused', async () => {
     const calls: MediaStreamConstraints[] = [];
     const stream = { getTracks: () => [] } as unknown as MediaStream;
-    const getUserMedia = vi.fn(async (constraints: MediaStreamConstraints) => {
+    const getUserMedia = rs.fn(async (constraints: MediaStreamConstraints) => {
       calls.push(constraints);
       if (calls.length === 1) throw new DOMException('overconstrained', 'OverconstrainedError');
       return stream;
@@ -18,7 +18,7 @@ describe('scan camera', () => {
 
   it('does not try another size after NotAllowedError or SecurityError', async () => {
     for (const name of ['NotAllowedError', 'SecurityError']) {
-      const getUserMedia = vi.fn(async () => {
+      const getUserMedia = rs.fn(async () => {
         throw new DOMException('denied', name);
       });
       await expect(openScanCamera(getUserMedia)).rejects.toMatchObject({ name });
@@ -30,7 +30,7 @@ describe('scan camera', () => {
     const stream = { getTracks: () => [] } as unknown as MediaStream;
     for (const name of ['NotReadableError', 'AbortError']) {
       const calls: string[] = [];
-      const getUserMedia = vi.fn(async () => {
+      const getUserMedia = rs.fn(async () => {
         calls.push(name);
         if (calls.length === 1) throw new DOMException('retry', name);
         return stream;
@@ -41,7 +41,7 @@ describe('scan camera', () => {
   });
 
   it('requests continuous focus only when the track lists it', async () => {
-    const apply = vi.fn(async () => undefined);
+    const apply = rs.fn(async () => undefined);
     const quiet = {
       getCapabilities: () => ({}),
       applyConstraints: apply,

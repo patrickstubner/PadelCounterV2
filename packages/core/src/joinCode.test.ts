@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { networkPrefix } from './address';
 import { createMatch, prepareLiveLog, replayScore } from './reducer';
 import { acceptsLiveBaseName, clampLiveTeamName, parseLiveTeamName } from './names';
