@@ -707,3 +707,11 @@ After those overrides, `pnpm audit --audit-level=moderate` reports no known vuln
 - P40-03, Info. Input validation, auth, secrets, and runtime attack surface are unchanged. Test files now import `@rstest/core` instead of `vitest`. Partial mocks use a synchronous `importActual` attribute because Rstest rejects async mock factories.
 - P40-04, Info. No secrets, tokens, personal data, or local machine paths in the changed files.
 - Residual: `vite` / `vitest` remain until Cloudflare worker tests can run in `workerd` without the Vitest plugin. Track that as an open tooling item, not as an application finding.
+
+## Security review 20.12.2026 (boot-test wait)
+
+Scope: follow-up on draft PR #80. Test-only change in `apps/web/src/index.boot.test.tsx`. No application code, lockfile, CSP, or worker change.
+
+- P41-01, Info. The boot helper now waits for the rendered join-error state and throws on timeout. No new network, storage, or permission surface.
+- P41-02, Info. `pnpm audit --audit-level=moderate` still reports no known vulnerabilities.
+- No critical, high, or medium findings. No secrets, tokens, personal data, or local machine paths in the changed files.

@@ -1,4 +1,7 @@
-# STATUS.md – Status 19.12.2026, branch `cursor/migrate-rstest-core-8a83`, based on main 2174cc3
+# STATUS.md – Status 20.12.2026, branch `cursor/migrate-rstest-core-8a83`, based on main 2174cc3
+
+## Addendum 20.12.2026: stabilize index boot tests
+Follow-up on draft PR #80. `apps/web/src/index.boot.test.tsx` no longer waits for `.app` plus a fixed 20 ms. `bootIndex()` waits in `act(...)` until the expected rendered join state is present, and throws a timeout error if that state does not appear within 1 s. Local recheck: five consecutive `apps/web` Rstest runs, then workspace lint, typecheck, `pnpm test`, build, and `pnpm audit`.
 
 ## Addendum 19.12.2026: migrate unit tests to Rstest
 Branch `cursor/migrate-rstest-core-8a83` (based on main `2174cc39114e1a937cef9168cf81cef57422c9b6`). Draft PR only; do not merge until the review gate and the project owner agree.
