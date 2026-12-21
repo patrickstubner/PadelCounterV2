@@ -1,7 +1,7 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from '@rstest/core';
 
 describe('blocked storage', () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');

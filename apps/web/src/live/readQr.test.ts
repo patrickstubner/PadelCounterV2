@@ -1,5 +1,5 @@
 import { encodeQR } from 'qr';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { readQrImage } from './readQr';
 
 const PAYLOAD = 'https://patrickstubner.github.io/PadelCounterV2/#/join?t=abcdefghijklmnopqrstuv';

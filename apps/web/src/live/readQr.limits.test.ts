@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, rs } from '@rstest/core';
 
-const decoded = vi.hoisted(() => ({ text: '' }));
+const decoded = rs.hoisted(() => ({ text: '' }));
 
-vi.mock('qr/decode.js', () => ({
+rs.mock('qr/decode.js', () => ({
   default: () => {
     if (decoded.text.length === 0) throw new Error('miss');
     return decoded.text;

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from '@rstest/core';
 import { App } from '../App';
 import { CELEBRATED_KEY, celebrationKey, currentWin } from '../domain/celebration';
 import { appendEvent, createLog, undoLog } from '../domain/log';

@@ -1,7 +1,7 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { act, useEffect, useRef } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from '@rstest/core';
 import { createLog } from '../domain/log';
 import type { LiveSend } from '../hooks/useMatch';
 import { useLive } from './useLive';

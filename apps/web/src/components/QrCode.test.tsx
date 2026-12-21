@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { create } from 'qrcode';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { QR_QUIET_MODULES, QrCode } from './QrCode';
 
 const TOKEN = 'abcdefghijklmnopqrstuv';

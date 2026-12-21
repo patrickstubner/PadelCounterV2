@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { App } from './App';
 import {
   IOS_INSTALL_HINT,
@@ -26,7 +26,7 @@ const ANDROID_CHROME =
 
 function rememberStorage() {
   const store = new Map<string, string>();
-  vi.stubGlobal('localStorage', {
+  rs.stubGlobal('localStorage', {
     getItem: (key: string) => store.get(key) ?? null,
     setItem: (key: string, value: string) => {
       store.set(key, value);
@@ -38,7 +38,7 @@ function rememberStorage() {
 }
 
 function setClient(ua: string, platform: string, touch: number, standalone = false) {
-  vi.stubGlobal('navigator', {
+  rs.stubGlobal('navigator', {
     userAgent: ua,
     platform,
     maxTouchPoints: touch,
@@ -47,7 +47,7 @@ function setClient(ua: string, platform: string, touch: number, standalone = fal
 }
 
 afterEach(() => {
-  vi.unstubAllGlobals();
+  rs.unstubAllGlobals();
 });
 
 describe('install offer', () => {
@@ -146,7 +146,7 @@ describe('Add to Home Screen in the app', () => {
   it('hides the item when already running standalone', () => {
     rememberStorage();
     setClient(IPHONE_SAFARI, 'iPhone', 5, true);
-    vi.stubGlobal('matchMedia', (query: string) => ({
+    rs.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(display-mode: standalone)',
       addEventListener() {},
       removeEventListener() {},

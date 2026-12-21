@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { MAX_TEAM_NAME_LENGTH } from './names';
 import { appendEvent, createLog, replay } from './log';
 import { loadLog, saveLog, serializeLog } from './persistence';

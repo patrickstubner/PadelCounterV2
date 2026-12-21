@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { detailHistoryState, matchesHistoryState, screenFromHistory } from './archiveNav';
 
 const ID = '00000000-0000-4000-8000-0000000000aa';

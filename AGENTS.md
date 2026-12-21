@@ -3,7 +3,7 @@ Status: branch `chore/remove-picomatch-exception`, based on main 124e5a2 (27.11.
 
 ## Projekt
 - Zweck: Padel-Zähler als Offline-PWA. Mehrere Handys können live dasselbe Match zählen (QR/Code).
-- Stack: pnpm-Monorepo. React 19/TS PWA (Rsbuild, Workbox), Cloudflare Worker + Durable Object + D1. Vitest, @cloudflare/vitest-plugin, Playwright.
+- Stack: pnpm-Monorepo. React 19/TS PWA (Rsbuild, Workbox), Cloudflare Worker + Durable Object + D1. Rstest (`@rstest/core`) for unit tests, `@cloudflare/vitest-plugin` plus Vitest for workerd worker tests, Playwright.
 - Wichtige Ordner:
   - `packages/core` (reine Logik: Regeln, Reducer, Parser, Protokoll)
   - `apps/web/src/domain` (Persistenz, Archiv, Session)

@@ -671,3 +671,47 @@ No published GitHub security advisories for these four action repositories.
 - P39-03, Info. Job permissions are unchanged. Workflow default: `contents: read`. Pages job: `contents: read`, `pages: write`, `id-token: write` (required for the Pages API and the OIDC token). The Pages job still runs only on `workflow_dispatch` for `main`, after the production gate (`ship=true`) and `vars.DEPLOY_PAGES == 'true'`. CI does not exercise this job; a real Pages deploy is the first end-to-end check.
 - P39-04, Info. The temporary audit exception GHSA-fc5q-39xc-vjpf remains valid through 2026-11-27 (Europe/Zurich). From 2026-11-28 the CI expiry script fails until `ignoreGhsas` is removed or explicitly extended. That work is outside this change. `pnpm audit --audit-level=moderate` on this branch reports 0 known vulnerabilities.
 - No critical, high, or medium findings. No secrets, tokens, personal data, or local machine paths in the changed files.
+
+## Security review 19.12.2026 (Rstest migration)
+
+Scope: branch `cursor/migrate-rstest-core-8a83`, based on main `2174cc39114e1a937cef9168cf81cef57422c9b6`. Test runner migration and dependency overrides only. No application routes, CSP, storage format, or worker protocol change. No production deploy.
+
+### Migration outcome
+
+- `@rstest/core` 0.12.6 replaces Vitest in `packages/core`, `apps/web`, and the non-worker unit tests of `adapters/cloudflare`. Direct pin published 2026-11-03 (`npm view @rstest/core time --json`).
+- `adapters/cloudflare` worker tests still use Vitest 5.1.1 and `@cloudflare/vitest-plugin` 1.8.5. Those tests import `cloudflare:test` (`runInDurableObject`, `applyD1Migrations`) and `cloudflare:workers` (`env`, `exports`) and execute inside `workerd`. Cloudflare documents that Miniflare used from another runner keeps the test files in Node, so `workerd` coverage of the test body and Durable Object inspection would be lost. No Rstest plugin provides the same runtime.
+- Because Vitest remains for worker tests, `vite` remains in `pnpm-lock.yaml`. The previous lockfile resolved `vite` 8.3.5, which is affected by [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) / CVE-2026-140097 (`>= 8.3.0, < 8.3.7`, critical). The workspace now pins `vite` to 8.3.7 with an exact pnpm override. 8.3.7 was published 2026-11-09.
+- `happy-dom` stays 21.0.4 (tests only). `@rstest/core` 0.12.6 lists optional peer `happy-dom@^20.8.3`, so `pnpm.peerDependencyRules.allowedVersions.happy-dom` is `21`.
+- CI still runs `pnpm test`. Workflow files did not need a command change.
+
+### Audit
+
+`pnpm audit --audit-level=moderate` on this branch first reported 12 findings (1 critical, 5 high, 6 moderate). They were present in the resolved tree after the runner change and the existing overrides that still pinned vulnerable `glob` 14.0.3 and `minimatch` 11.0.3. Overrides, all published more than 4 days before 19.12.2026:
+
+| Package | Override | Advisory | Published |
+| --- | --- | --- | --- |
+| `vite` | 8.3.7 | GHSA-p4f5-76q4-ffq7 | 2026-11-09 |
+| `cross-spawn` | 7.1.2 | GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f | 2026-11-29 |
+| `minimatch` | 11.0.13 | GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 | 2026-12-12 |
+| `glob` | 14.0.9 | GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g | 2026-12-08 |
+| `ws` | 8.23.2 | GHSA-37g9-w4hg-h9qr | 2026-12-09 |
+| `terser` | 5.51.4 | GHSA-6jpm-p5cq-9q44 | 2026-11-20 |
+| `semver@6` | 6.3.2 | GHSA-rfgr-cjwv-66j6 | 2026-11-02 |
+
+After those overrides, `pnpm audit --audit-level=moderate` reports no known vulnerabilities. `minimumReleaseAge: 5760` stayed in place. No `minimumReleaseAgeExclude` and no `ignoreGhsas`.
+
+### Review notes
+
+- P40-01, Info. New packages are development-only test tooling (`@rstest/core` and its transitives). They are not shipped in the court bundle or the Worker upload.
+- P40-02, Low. Worker tests still pull Vite through Vitest. The pin to 8.3.7 removes the known Vite advisory. Keep the override until worker tests can leave Vitest without losing `workerd` coverage.
+- P40-03, Info. Input validation, auth, secrets, and runtime attack surface are unchanged. Test files now import `@rstest/core` instead of `vitest`. Partial mocks use a synchronous `importActual` attribute because Rstest rejects async mock factories.
+- P40-04, Info. No secrets, tokens, personal data, or local machine paths in the changed files.
+- Residual: `vite` / `vitest` remain until Cloudflare worker tests can run in `workerd` without the Vitest plugin. Track that as an open tooling item, not as an application finding.
+
+## Security review 20.12.2026 (boot-test wait)
+
+Scope: follow-up on draft PR #80. Test-only change in `apps/web/src/index.boot.test.tsx`. No application code, lockfile, CSP, or worker change.
+
+- P41-01, Info. The boot helper now waits for the rendered join-error state and throws on timeout. No new network, storage, or permission surface.
+- P41-02, Info. `pnpm audit --audit-level=moderate` still reports no known vulnerabilities.
+- No critical, high, or medium findings. No secrets, tokens, personal data, or local machine paths in the changed files.

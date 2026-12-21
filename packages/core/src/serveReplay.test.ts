@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { parseMatchLog } from './parse';
 import { createMatch, matchReducer, replayScore } from './reducer';
 import { isPlausibleSetScore, serveCycle, setWinner, tiebreakHint } from './rules';

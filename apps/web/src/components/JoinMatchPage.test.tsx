@@ -1,8 +1,8 @@
-/** @vitest-environment happy-dom */
+/** @rstest-environment happy-dom */
 import { ROOM_MESSAGES } from '@padel/core';
 import { act, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, rs } from '@rstest/core';
 import { DECODE_WAIT_MS } from '../live/readQr';
 import { CAMERA_LIMIT_MS, JoinMatchPage } from './JoinMatchPage';
 
@@ -12,7 +12,7 @@ const TOKEN = 'abcdefghijklmnopqrstuv';
 let root: Root | null = null;
 
 afterEach(() => {
-  vi.useRealTimers();
+  rs.useRealTimers();
   Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
   act(() => {
     root?.unmount();
@@ -42,7 +42,7 @@ function liveTrack() {
   const track = {
     readyState: 'live' as 'live' | 'ended',
     kind: 'video' as const,
-    stop: vi.fn(),
+    stop: rs.fn(),
     getCapabilities: () => ({}),
   };
   track.stop.mockImplementation(() => {
@@ -58,13 +58,13 @@ function camera(trackCount = 1) {
   const stream = new MediaStream();
   Object.defineProperty(stream, 'getTracks', { value: () => tracks });
   Object.defineProperty(stream, 'getVideoTracks', { value: () => tracks });
-  const getUserMedia = vi.fn(async () => stream);
+  const getUserMedia = rs.fn(async () => stream);
   Object.defineProperty(navigator, 'mediaDevices', {
     configurable: true,
     value: { getUserMedia },
   });
   HTMLVideoElement.prototype.play = () => Promise.resolve();
-  return { stop: stops[0] ?? vi.fn(), stops, getUserMedia };
+  return { stop: stops[0] ?? rs.fn(), stops, getUserMedia };
 }
 
 describe('join match in the app', () => {
@@ -238,7 +238,7 @@ describe('join match in the app', () => {
   });
 
   it('stops the camera after 90 seconds and shows how to start again', async () => {
-    vi.useFakeTimers();
+    rs.useFakeTimers();
     const media = camera();
     render(
       <JoinMatchPage
@@ -253,11 +253,11 @@ describe('join match in the app', () => {
     );
     await act(async () => {
       document.querySelector<HTMLButtonElement>('[data-testid="use-camera"]')?.click();
-      await vi.advanceTimersByTimeAsync(0);
+      await rs.advanceTimersByTimeAsync(0);
     });
     expect(document.querySelector('[data-testid="join-camera"]')).not.toBeNull();
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(CAMERA_LIMIT_MS);
+      await rs.advanceTimersByTimeAsync(CAMERA_LIMIT_MS);
     });
     expect(document.querySelector('[data-testid="join-camera"]')).toBeNull();
     expect(document.querySelector('[data-testid="join-camera-hint"]')?.textContent).toBe(
@@ -267,7 +267,7 @@ describe('join match in the app', () => {
   });
 
   it('looks again when a scan does not return', async () => {
-    vi.useFakeTimers();
+    rs.useFakeTimers();
     camera();
     let calls = 0;
     render(
@@ -286,11 +286,11 @@ describe('join match in the app', () => {
     );
     await act(async () => {
       document.querySelector<HTMLButtonElement>('[data-testid="use-camera"]')?.click();
-      await vi.advanceTimersByTimeAsync(0);
+      await rs.advanceTimersByTimeAsync(0);
     });
     expect(calls).toBe(1);
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(DECODE_WAIT_MS + 200);
+      await rs.advanceTimersByTimeAsync(DECODE_WAIT_MS + 200);
     });
     expect(calls).toBeGreaterThan(1);
     expect(document.querySelector('[data-testid="join-camera"]')).not.toBeNull();
@@ -362,7 +362,7 @@ describe('join match in the app', () => {
     const stream = new MediaStream();
     Object.defineProperty(stream, 'getTracks', { value: () => [track] });
     Object.defineProperty(stream, 'getVideoTracks', { value: () => [track] });
-    const getUserMedia = vi.fn(
+    const getUserMedia = rs.fn(
       () =>
         new Promise<MediaStream>((resolve) => {
           release = resolve;
@@ -407,7 +407,7 @@ describe('join match in the app', () => {
 
   it('does not ask again when camera access is denied, and tells you to enable it', async () => {
     paceFrames();
-    const getUserMedia = vi.fn(async () => {
+    const getUserMedia = rs.fn(async () => {
       throw new DOMException('denied at /private/settings', 'NotAllowedError');
     });
     Object.defineProperty(navigator, 'mediaDevices', {
@@ -481,7 +481,7 @@ describe('join match in the app', () => {
   });
 
   it('waits at least 120 ms between scans and pauses while Enter code is open', async () => {
-    vi.useFakeTimers();
+    rs.useFakeTimers();
     camera();
     let calls = 0;
     render(
@@ -500,15 +500,15 @@ describe('join match in the app', () => {
     );
     await act(async () => {
       document.querySelector<HTMLButtonElement>('[data-testid="use-camera"]')?.click();
-      await vi.advanceTimersByTimeAsync(0);
+      await rs.advanceTimersByTimeAsync(0);
     });
     expect(calls).toBe(1);
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(100);
+      await rs.advanceTimersByTimeAsync(100);
     });
     expect(calls).toBe(1);
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(20);
+      await rs.advanceTimersByTimeAsync(20);
     });
     expect(calls).toBe(2);
     const field = document.querySelector<HTMLInputElement>('[data-testid="match-code-input"]');
@@ -518,7 +518,7 @@ describe('join match in the app', () => {
     });
     const paused = calls;
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_000);
+      await rs.advanceTimersByTimeAsync(1_000);
     });
     expect(calls).toBe(paused);
   });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { UPDATE_READY_LABEL, watchControllerChange, type ServiceWorkerContainerLike } from './registerServiceWorker';
 
 function fakeContainer(controller: object | null): ServiceWorkerContainerLike & { emit: () => void } {

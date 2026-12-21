@@ -24,8 +24,18 @@
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild", "workerd"],
     "overrides": {
-      "glob": "14.0.3",
-      "minimatch": "11.0.3"
+      "glob": "14.0.9",
+      "minimatch": "11.0.13",
+      "vite": "8.3.7",
+      "cross-spawn": "7.1.2",
+      "ws": "8.23.2",
+      "terser": "5.51.4",
+      "semver@6": "6.3.2"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "happy-dom": "21"
+      }
     }
   }
 }

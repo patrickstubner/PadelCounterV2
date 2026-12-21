@@ -1,5 +1,5 @@
 // Score-Golden-Sequenzen (Testplan T-03). fixtures/score/sequenzen.json wird nie geändert, nur ergänzt.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { createMatch, replayScore } from './reducer';
 import { matchResult } from './rules';
 import sequenzen from '../fixtures/score/sequenzen.json';

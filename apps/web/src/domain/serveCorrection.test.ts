@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { MAX_EVENTS, appendEvent, createLog, replay } from './log';
 import { replayScore } from './reducer';
 import { tiebreakHint } from './rules';

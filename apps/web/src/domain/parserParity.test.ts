@@ -2,7 +2,7 @@
 // web: apps/web/src/domain/persistence.ts (lokaler Speicher), core: packages/core/src/parse.ts (Live/Server).
 import { parseStoredEvent as coreParse } from '@padel/core';
 import fc from 'fast-check';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { parseStoredEvent as webParse } from './persistence';
 
 const T0 = 1_700_000_000_000;

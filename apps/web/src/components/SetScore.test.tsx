@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { appendEvent, createLog, replay } from '../domain/log';
 import type { MatchState, TeamId } from '../domain/types';
 import { TeamPanel } from './TeamPanel';

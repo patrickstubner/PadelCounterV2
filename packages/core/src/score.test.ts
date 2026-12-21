@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { isValidStoredName, parseLiveTeamName, sanitizeTeamName } from './names';
 import { connectionCloses } from './messages';
 import { createMatch, assignMatchId, matchReducer, replayScore } from './reducer';

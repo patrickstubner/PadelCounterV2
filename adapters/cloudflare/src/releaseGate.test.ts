@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 
 const script = fileURLToPath(new URL('../scripts/check-release-gate.mjs', import.meta.url));
 const SHA = 'a'.repeat(40);

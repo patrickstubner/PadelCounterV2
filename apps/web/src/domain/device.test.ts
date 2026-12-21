@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { isDeviceId } from '@padel/core';
 import { DEVICE_KEY, LEGACY_DEVICE_KEY, deviceId, legacyDeviceId, rememberedDeviceId } from './device';
 
