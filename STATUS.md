@@ -3,6 +3,15 @@
 ## Addendum 20.12.2026: stabilize index boot tests
 Follow-up on draft PR #80. `apps/web/src/index.boot.test.tsx` no longer waits for `.app` plus a fixed 20 ms. `bootIndex()` waits in `act(...)` until the expected rendered join state is present, and throws a timeout error if that state does not appear within 1 s. Local recheck: five consecutive `apps/web` Rstest runs, then workspace lint, typecheck, `pnpm test`, build, and `pnpm audit`.
 
+## Addendum 1 January 2027: dependency security fixes
+
+Branch `fix/dependency-security-audit`, based on main `a8c029c2708322206b7a9d5af4ed03b2b1a71764`. Separate from the prompt cache documentation PR #91.
+
+- Done: updated transitive dependencies to clear the dependency audit. Details: [SECURITY.md](SECURITY.md). No application code change and no app version bump.
+- Checks: frozen-lockfile install, lint, typecheck, tests (Rstest passed: core 95/95 in 12 files, web 395/395 in 61 files, adapters 91/91 in 12 files; Vitest worker tests 79/79 in 10 files; Playwright 18/18), and build passed. `pnpm audit --audit-level=moderate`: no known vulnerabilities.
+- Open: CI and independent review by Stabschef; merge only the exact approved head. The project owner must also approve the major `glob` update before merging.
+- Tools: Git, GitHub CLI (`gh`), ripgrep, pnpm, Python, and gitleaks locally; no cloud agent. Ripgrep located override references, and pnpm updated the lockfile and produced the audit results.
+
 ## Addendum 19.12.2026: migrate unit tests to Rstest
 Branch `cursor/migrate-rstest-core-8a83` (based on main `2174cc39114e1a937cef9168cf81cef57422c9b6`). Draft PR only; do not merge until the review gate and the project owner agree.
 - `packages/core` and `apps/web` unit tests now run on `@rstest/core` 0.12.6 (published 2026-11-03). Vitest 5.1.1 was removed from those packages. `happy-dom` stays at 21.0.4; `pnpm.peerDependencyRules.allowedVersions` allows that major because `@rstest/core` 0.12.6 declares `happy-dom@^20.8.3`.
