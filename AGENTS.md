@@ -159,3 +159,11 @@ Jeder geladene MCP-Server schickt seine Tool-Beschreibungen bei jeder Anfrage mi
 - Einen weiteren MCP-Server nur nach einem Nutzen-Test und nur mit Ok des Projektinhabers in die Allowlist aufnehmen.
 - Serena nur nach positivem lokalem Test (Tokenmessung bei Travel Talk, ab 27.11.2026). Dann ersetzt es `codebase-memory-mcp`, es kommt nicht zusätzlich dazu.
 - Die Datei wirkt nur, wenn bei der Umgebung auf cursor.com «environment.json location» auf dieses Repo zeigt (https://cursor.com/docs/cloud-agent/setup.md#environment-resolution-order). Sonst denselben Eintrag im Abschnitt «MCP servers» der Umgebung von Hand setzen.
+
+## Prompt cache stability (token saving)
+
+Keep the shared instructions for Padel Counter V2 stable during an agent session to preserve the prompt cache. According to the [HOpt study](https://ut-infraai.github.io/2026/12/22/hopt/), cached input tokens can cost about 20 times less than fresh ones, and breaking the cache can make the same work up to 5 times more expensive.
+
+- During a running agent session, do not edit `AGENTS.md`, `ARCHITECTURE.md` or `STATUS.md` used as agent context, agent rules or skills, or the MCP tool and server configuration (including the allowlist in `.cursor/environment.json`). Collect such changes and apply them at the end of the session or in a separate session.
+- Keep stable instructions at the top of prompts and put variable content last.
+- Avoid switching models or enabling and disabling tools in the middle of a session.

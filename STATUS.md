@@ -1,5 +1,11 @@
 # STATUS.md – Status 20.12.2026, branch `cursor/migrate-rstest-core-8a83`, based on main 2174cc3
 
+## Addendum 1 January 2027: prompt cache stability
+Branch `docs/prompt-cache-stability`, based on main `a8c029c2708322206b7a9d5af4ed03b2b1a71764`. Documentation only.
+- Done: added the "Prompt cache stability (token saving)" section to `AGENTS.md`.
+- Open: CI and independent review by Stabschef; merge only the exact approved head.
+- Tools: Git, GitHub CLI (`gh`), ripgrep and gitleaks locally; no cloud agent.
+
 ## Addendum 20.12.2026: stabilize index boot tests
 Follow-up on draft PR #80. `apps/web/src/index.boot.test.tsx` no longer waits for `.app` plus a fixed 20 ms. `bootIndex()` waits in `act(...)` until the expected rendered join state is present, and throws a timeout error if that state does not appear within 1 s. Local recheck: five consecutive `apps/web` Rstest runs, then workspace lint, typecheck, `pnpm test`, build, and `pnpm audit`.
 
